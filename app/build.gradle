@@ -1,0 +1,26 @@
+plugins {
+    // アプリとして実行できるようにする（gradlew run などが使えるようになる）
+    id 'application'
+}
+
+repositories {
+    // ライブラリのダウンロード元
+    mavenCentral()
+}
+
+dependencies {
+    // Javalin本体＋Jackson（JSON）＋Logback（ログ）のセット
+    implementation 'io.javalin:javalin-bundle:7.2.2'
+}
+
+java {
+    toolchain {
+        // Java 21でビルドする
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    // ↓ここは元のファイルの行をそのまま残す
+    mainClass = 'streamdeck.App'
+}
